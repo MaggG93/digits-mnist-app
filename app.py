@@ -6,7 +6,7 @@ from PIL import Image, ImageOps
 # ----------------------------------------------------------------------
 # CONFIGURACIÓN: cambia aquí la ruta de tu modelo
 # ----------------------------------------------------------------------
-MODEL_PATH = "modelo.keras"  # también sirve "modelo.h5"
+MODEL_PATH = "mnist_model.keras"
 CLASES = [str(i) for i in range(10)]
 
 st.set_page_config(page_title="Clasificador de dígitos", page_icon="🔢")
@@ -15,7 +15,8 @@ st.set_page_config(page_title="Clasificador de dígitos", page_icon="🔢")
 @st.cache_resource
 def cargar_modelo(ruta):
     from tensorflow import keras
-    return keras.models.load_model(ruta)
+    # compile=False: solo necesitamos predecir, evita avisos del optimizador
+    return keras.models.load_model(ruta, compile=False)
 
 
 def preprocesar(img: Image.Image, input_shape):
